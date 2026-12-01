@@ -17,7 +17,7 @@
     --line:#EAE2D3;
     --ink:#1F2937;
     --muted:#6B7280;
-    --pickle:#0EA5E9;
+    --accent:#0EA5E9;
     --green:#16A34A;
     --shadow:0 4px 16px rgba(31,41,55,.06);
   }
@@ -32,7 +32,7 @@
     position:sticky;top:0;z-index:20;
     background:rgba(251,248,241,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
     border-bottom:1px solid var(--line);
-    padding:max(12px,env(safe-area-inset-top)) 16px 12px;
+    padding:max(12px,env(safe-area-inset-top)) 16px 10px;
   }
   .top-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .brand{display:flex;align-items:center;gap:8px}
@@ -52,6 +52,21 @@
   .btn-icon.connected{background:#DCFCE7;border-color:#86EFAC;color:#15803D}
   .btn-icon:active{transform:scale(.96)}
 
+  /* Agent switcher bar */
+  .agent-bar{display:flex;gap:6px;overflow-x:auto;padding:9px 0 2px;scrollbar-width:none}
+  .agent-bar::-webkit-scrollbar{display:none}
+  .agent-chip{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:4px 10px 4px 5px;font-size:12px;font-weight:700;color:var(--ink);cursor:pointer;
+  }
+  .agent-chip.selected{border-color:var(--ink);background:var(--soft)}
+  .agent-chip.team-link{background:#EEF2FF;border-color:#C7D2FE;color:#1E3A8A;padding:4px 11px}
+  .avatar-sm{
+    width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:800;color:#fff;flex:0 0 auto;
+  }
+
   main{padding:14px 16px;flex:1}
   .tab-panel{display:none}
   .tab-panel.active{display:block}
@@ -64,7 +79,7 @@
     position:relative;border-radius:14px;overflow:hidden;background:#F5EFE6;
     border:1px solid var(--line);
   }
-  .room-img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover;max-height:290px}
+  .room-img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover;max-height:280px}
   .speech{
     position:absolute;top:10px;left:10px;right:10px;
     background:rgba(255,255,255,.94);backdrop-filter:blur(6px);
@@ -72,9 +87,15 @@
     font-size:12.5px;font-weight:600;color:var(--ink);
     box-shadow:0 4px 12px rgba(0,0,0,.07);
   }
-  .speech span{color:var(--pickle);font-weight:800}
+  .speech span{color:var(--accent);font-weight:800}
 
-  .kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .agent-meta-banner{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:11px;padding:9px 12px;background:var(--soft);border-radius:12px;
+  }
+  .agent-role{font-size:12px;color:var(--muted);font-weight:600}
+
+  .kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
   .kpi{
     background:var(--soft);border:1px solid transparent;border-radius:12px;padding:10px 8px;
     text-align:center;cursor:pointer;transition:transform .1s ease, border-color .15s ease;
@@ -83,7 +104,6 @@
   .kpi .num{font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
   .kpi .lbl{font-size:11px;color:var(--muted);margin-top:2px;font-weight:600}
 
-  /* A-Team link banner */
   .ateam-banner{
     display:flex;align-items:center;justify-content:space-between;gap:12px;
     text-decoration:none;color:inherit;
@@ -223,8 +243,8 @@
   <header>
     <div class="top-row">
       <div class="brand">
-        <img class="brand-icon" src="room.png" alt="Pickle Office">
-        <div><h1>피클 비서실</h1></div>
+        <img class="brand-icon" src="room.png" alt="Office">
+        <div><h1 id="pageTitle">피클 비서실</h1></div>
       </div>
       <div class="top-actions">
         <span class="live-pill"><span class="dot"></span><span id="syncTime">LIVE</span></span>
@@ -232,6 +252,7 @@
         <button class="btn-icon" id="connectBtn" type="button">⚙️</button>
       </div>
     </div>
+    <div class="agent-bar" id="agentBar"></div>
   </header>
 
   <main>
@@ -239,17 +260,21 @@
     <section class="tab-panel active" id="tab-home">
       <div class="hero-card">
         <div class="room-wrap">
-          <img class="room-img" src="room.png" alt="피클 비서실">
+          <img class="room-img" src="room.png" alt="비서실">
           <div class="speech" id="heroSpeech"><span>피클</span> · 오늘도 챙기는 중!</div>
+        </div>
+        <div class="agent-meta-banner">
+          <div class="agent-role" id="agentRoleText">팀장 · 조율 · 실무 · 팩트체크</div>
+          <span class="badge tone-green" id="agentStatusBadge">가동중</span>
         </div>
         <div class="kpi-row">
           <button class="kpi" id="kpiBtnFocus" type="button">
             <div class="num" id="kpiFocus">-</div>
-            <div class="lbl">챙기는 안건</div>
+            <div class="lbl" id="kpiFocusLbl">담당 작업</div>
           </button>
           <button class="kpi" id="kpiBtnSched" type="button">
             <div class="num" id="kpiSched">-</div>
-            <div class="lbl">피클 루틴</div>
+            <div class="lbl">예약 루틴</div>
           </button>
           <button class="kpi" id="kpiBtnTodo" type="button">
             <div class="num" id="kpiTodo">-</div>
@@ -261,18 +286,21 @@
       <a class="ateam-banner" href="ateam.html">
         <div>
           <div class="ateam-title">🤝 A-Team 협업 비서실</div>
-          <div class="ateam-sub">피클 · 메타 뮤즈 · 인스팅트 · 큐 4인 통합 현황판</div>
+          <div class="ateam-sub">4인 통합 현황판 · 전체 일정 · 팀 톡방 한눈에 보기</div>
         </div>
         <span class="ateam-go">열기 →</span>
       </a>
 
-      <div class="sec-title" id="focusSection"><span>피클이 챙기는 일</span></div>
+      <div class="sec-title" id="focusSection"><span id="focusSecTitle">피클이 챙기는 일</span></div>
       <div id="highlightsList"></div>
+
+      <div class="sec-title" id="tasksSection"><span id="tasksSecTitle">최근 작업 내역</span></div>
+      <div id="tasksList"></div>
     </section>
 
     <!-- SCHEDULE TAB -->
     <section class="tab-panel" id="tab-schedule">
-      <div class="sec-title"><span>피클 예약 루틴</span></div>
+      <div class="sec-title"><span id="schedSecTitle">예약 루틴</span></div>
       <div id="schedulesList"></div>
     </section>
 
@@ -289,16 +317,13 @@
     <!-- CHAT TAB -->
     <section class="tab-panel" id="tab-chat">
       <div class="chat-feed" id="chatFeed"></div>
-      <div class="mention-bar">
-        <button class="m-chip" data-tag="@피클 " type="button">@피클</button>
-        <button class="m-chip" data-tag="@전체 " type="button">@전체</button>
-      </div>
+      <div class="mention-bar" id="mentionBar"></div>
       <form class="chat-compose" id="chatForm">
-        <input id="chatInput" type="text" placeholder="피클에게 바로 지시하기" autocomplete="off">
+        <input id="chatInput" type="text" placeholder="지시 입력하기" autocomplete="off">
         <button class="send-btn" id="sendBtn" type="submit">전송</button>
       </form>
       <div class="chat-note" id="chatNote">
-        상단 <code>⚙️ 연결</code>에서 GitHub 토큰을 넣으면 메시지가 <code>office/chat.json</code>에 바로 커밋돼서 10분마다 확인하고 답장해요.
+        상단 <code>⚙️ 연결</code>에서 GitHub 토큰을 넣으면 메시지가 <code>office/chat.json</code>에 바로 커밋돼서 애들이 읽고 답장해요.
       </div>
     </section>
   </main>
@@ -336,7 +361,9 @@ const GH_REPO = 'Pickle-maps';
 const GH_BRANCH = 'gh-pages';
 const CHAT_PATH = 'office/chat.json';
 
-const STATE = { data: null, chat: [], checkFilter: 'all' };
+const params = new URLSearchParams(location.search);
+const initialAgent = params.get('agent') || 'pickle';
+const STATE = { data: null, chat: [], currentAgent: initialAgent, checkFilter: 'all' };
 
 function getToken(){
   try{ return localStorage.getItem('ateam_gh_pat') || ''; }catch(_){ return ''; }
@@ -352,7 +379,7 @@ function updateConnUI(){
   }else{
     btn.textContent = '⚙️ 연결';
     btn.classList.remove('connected');
-    note.innerHTML = '상단 <code>⚙️ 연결</code>에서 GitHub 토큰을 넣으면 메시지가 <code>office/chat.json</code>에 바로 커밋돼서 피클이 읽고 답장해요.';
+    note.innerHTML = '상단 <code>⚙️ 연결</code>에서 GitHub 토큰을 넣으면 메시지가 <code>office/chat.json</code>에 바로 커밋돼서 애들이 읽고 답장해요.';
   }
 }
 
@@ -385,6 +412,14 @@ function switchTab(tabName){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
+function selectAgent(agentId){
+  STATE.currentAgent = agentId;
+  const u = new URL(location.href);
+  u.searchParams.set('agent', agentId);
+  history.replaceState(null, '', u.toString());
+  renderAll();
+}
+
 async function loadStatus(){
   try{
     const [stRes, chRes] = await Promise.all([
@@ -403,32 +438,93 @@ async function loadStatus(){
 function renderAll(){
   const d = STATE.data;
   if(!d) return;
-  document.getElementById('syncTime').textContent = fmtTime(d.updatedAt);
+  const ag = d.agents.find(a=>a.id===STATE.currentAgent) || d.agents[0];
+  document.documentElement.style.setProperty('--accent', ag.color);
 
-  const pickle = d.agents.find(a=>a.id==='pickle') || d.agents[0];
-  document.getElementById('heroSpeech').innerHTML = `<span>${pickle.name}</span> · ${pickle.currentTask}`;
+  document.getElementById('pageTitle').textContent = `${ag.name} 비서실`;
+  document.title = `${ag.name} 비서실 · Pickle Office`;
+  document.getElementById('syncTime').textContent = fmtTime(ag.updatedAt || d.updatedAt);
 
-  const pickleScheds = d.schedules.filter(s => s.agent.includes('피클') || s.agent === '전체');
-  const todoCount = d.checklist.filter(c=>!c.done).length;
-  document.getElementById('kpiFocus').textContent = `${d.highlights.length}건`;
-  document.getElementById('kpiSched').textContent = `${pickleScheds.length}건`;
+  // Agent switcher bar
+  const bar = document.getElementById('agentBar');
+  bar.innerHTML = d.agents.map(a => `
+    <button class="agent-chip ${ag.id===a.id?'selected':''}" data-agent="${a.id}" type="button">
+      <span class="avatar-sm" style="background:${a.color}">${a.badge}</span>
+      <span>${a.name}</span>
+    </button>
+  `).join('') + `<a class="agent-chip team-link" href="ateam.html">🤝 A-Team 통합</a>`;
+  bar.querySelectorAll('button[data-agent]').forEach(btn => {
+    btn.onclick = () => selectAgent(btn.dataset.agent);
+  });
+
+  // Hero speech & meta
+  document.getElementById('heroSpeech').innerHTML = `<span>${ag.name}</span> · ${ag.currentTask}`;
+  document.getElementById('agentRoleText').textContent = ag.role;
+  const stBadge = document.getElementById('agentStatusBadge');
+  stBadge.textContent = ag.statusLabel;
+  stBadge.className = `badge ${ag.status==='active'?'tone-green':'tone-amber'}`;
+
+  // Filter schedules & checklist for current agent
+  const agScheds = d.schedules.filter(s => s.agent.includes(ag.name) || s.agent === '전체');
+  const agChecks = d.checklist.filter(c => !c.agentId || c.agentId === ag.id || c.agentId === 'all');
+  const todoCount = agChecks.filter(c=>!c.done).length;
+  const agTasks = ag.tasks || [];
+
+  if(ag.id === 'pickle'){
+    document.getElementById('kpiFocus').textContent = `${d.highlights.length}건`;
+    document.getElementById('kpiFocusLbl').textContent = '챙기는 안건';
+  }else{
+    document.getElementById('kpiFocus').textContent = `${agTasks.length}건`;
+    document.getElementById('kpiFocusLbl').textContent = '담당 작업';
+  }
+  document.getElementById('kpiSched').textContent = `${agScheds.length}건`;
   document.getElementById('kpiTodo').textContent = `${todoCount}건`;
 
-  // Highlights
-  document.getElementById('highlightsList').innerHTML = d.highlights.map(h => `
+  // Home content
+  if(ag.id === 'pickle'){
+    document.getElementById('focusSecTitle').textContent = '피클이 챙기는 일';
+    document.getElementById('highlightsList').innerHTML = d.highlights.map(h => `
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">${h.emoji} ${h.title}</div>
+          <span class="badge tone-${h.badgeTone||'blue'}">${h.badge}</span>
+        </div>
+        <div class="card-body">${h.summary}</div>
+        <div class="card-sub">${h.detail}</div>
+        ${h.link ? `<a class="card-link" href="${h.link}">보드 열기 →</a>` : ''}
+      </div>
+    `).join('');
+  }else{
+    document.getElementById('focusSecTitle').textContent = `${ag.name} 최근 상태 보고`;
+    document.getElementById('highlightsList').innerHTML = `
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">📌 ${ag.name} 현재 현황</div>
+          <span class="badge ${ag.status==='active'?'tone-green':'tone-amber'}">${ag.statusLabel}</span>
+        </div>
+        <div class="card-body">${ag.currentTask}</div>
+        <div class="card-sub">${ag.recentLog}</div>
+      </div>
+    `;
+  }
+
+  // Tasks list
+  document.getElementById('tasksSecTitle').textContent = `${ag.name} 작업 내역 (${agTasks.length}건)`;
+  const stateLabel = {done:'완료', doing:'진행중', todo:'대기'};
+  const stateTone = {done:'tone-green', doing:'tone-blue', todo:'tone-amber'};
+  document.getElementById('tasksList').innerHTML = agTasks.length ? agTasks.map(t => `
     <div class="card">
       <div class="card-head">
-        <div class="card-title">${h.emoji} ${h.title}</div>
-        <span class="badge tone-${h.badgeTone||'blue'}">${h.badge}</span>
+        <div class="card-title">${t.id} · ${t.title}</div>
+        <span class="badge ${stateTone[t.state]||'tone-gray'}">${stateLabel[t.state]||t.state}</span>
       </div>
-      <div class="card-body">${h.summary}</div>
-      <div class="card-sub">${h.detail}</div>
-      ${h.link ? `<a class="card-link" href="${h.link}">보드 열기 →</a>` : ''}
+      <div class="card-body">${t.summary}</div>
     </div>
-  `).join('');
+  `).join('') : `<div class="card"><div class="card-sub">등록된 작업이 없어요.</div></div>`;
 
-  // Pickle schedules
-  document.getElementById('schedulesList').innerHTML = pickleScheds.map(s => `
+  // Schedules
+  document.getElementById('schedSecTitle').textContent = `${ag.name} 예약 루틴 (${agScheds.length}건)`;
+  document.getElementById('schedulesList').innerHTML = agScheds.length ? agScheds.map(s => `
     <div class="card">
       <div class="sched-item">
         <div class="sched-time ${s.state==='upcoming'?'upcoming':''}">${s.time}</div>
@@ -438,18 +534,18 @@ function renderAll(){
         </div>
       </div>
     </div>
-  `).join('');
+  `).join('') : `<div class="card"><div class="card-sub">고정 예약 루틴이 없어요. (호출·보드 할당 시 즉시 처리)</div></div>`;
 
   // Checklist
   document.querySelectorAll('.f-btn').forEach(b=>{
     b.classList.toggle('active', b.dataset.filter === STATE.checkFilter);
   });
-  const chkItems = d.checklist.filter(c => {
+  const chkItems = agChecks.filter(c => {
     if(STATE.checkFilter==='todo') return !c.done;
     if(STATE.checkFilter==='done') return c.done;
     return true;
   });
-  document.getElementById('checklistBox').innerHTML = chkItems.map(c => `
+  document.getElementById('checklistBox').innerHTML = chkItems.length ? chkItems.map(c => `
     <div class="card">
       <div class="chk-item">
         <div class="chk-box ${c.done?'done':''}">${c.done?'✓':''}</div>
@@ -462,9 +558,22 @@ function renderAll(){
         </div>
       </div>
     </div>
-  `).join('');
+  `).join('') : `<div class="card"><div class="card-sub">해당 조건의 체크 항목이 없어요.</div></div>`;
 
-  // Chat
+  // Chat mentions & feed
+  const mentionMap = {pickle:'@피클', muse:'@메타뮤즈', instinct:'@인스팅트', cue:'@큐'};
+  const mBar = document.getElementById('mentionBar');
+  mBar.innerHTML = `<button class="m-chip" data-tag="${mentionMap[ag.id]} " type="button">${mentionMap[ag.id]}</button>` +
+    `<button class="m-chip" data-tag="@전체 " type="button">@전체</button>`;
+  mBar.querySelectorAll('.m-chip').forEach(btn => {
+    btn.onclick = () => {
+      const inp = document.getElementById('chatInput');
+      inp.value = btn.dataset.tag + inp.value;
+      inp.focus();
+    };
+  });
+  document.getElementById('chatInput').placeholder = `${ag.name}에게 바로 지시하기`;
+
   let localPending = [];
   try{ localPending = JSON.parse(localStorage.getItem('ateam_local_chat') || '[]'); }catch(_){}
   const ids = new Set(STATE.chat.map(m=>m.id));
@@ -472,10 +581,10 @@ function renderAll(){
   const agentMap = Object.fromEntries(d.agents.map(a=>[a.id, a]));
   document.getElementById('chatFeed').innerHTML = merged.map(m => {
     const isUser = m.agentId === 'user';
-    const ag = agentMap[m.agentId] || {badge:'병', color:'#1F2937'};
+    const mag = agentMap[m.agentId] || {badge:'병', color:'#1F2937'};
     return `
       <div class="msg-row ${isUser?'user':''}">
-        ${!isUser ? `<div class="avatar" style="background:${ag.color}">${ag.badge}</div>` : ''}
+        ${!isUser ? `<div class="avatar" style="background:${mag.color}">${mag.badge}</div>` : ''}
         <div class="msg-bubble">
           <div class="msg-head"><span>${m.sender}</span><span>${m.time}</span></div>
           <div>${m.text}</div>
@@ -485,10 +594,10 @@ function renderAll(){
   }).join('');
 }
 
-// KPI clicks
 document.getElementById('kpiBtnFocus').onclick = () => {
-  document.getElementById('focusSection').scrollIntoView({behavior:'smooth', block:'start'});
-  const box = document.getElementById('highlightsList');
+  const target = STATE.currentAgent === 'pickle' ? 'highlightsList' : 'tasksList';
+  document.getElementById(target).scrollIntoView({behavior:'smooth', block:'start'});
+  const box = document.getElementById(target);
   box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
 };
 document.getElementById('kpiBtnSched').onclick = () => switchTab('schedule');
@@ -504,14 +613,6 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
 
 document.querySelectorAll('.f-btn').forEach(btn => {
   btn.onclick = () => { STATE.checkFilter = btn.dataset.filter; renderAll(); };
-});
-
-document.querySelectorAll('.m-chip').forEach(btn => {
-  btn.onclick = () => {
-    const inp = document.getElementById('chatInput');
-    inp.value = btn.dataset.tag + inp.value;
-    inp.focus();
-  };
 });
 
 async function commitChatToGitHub(newMsg){
@@ -578,7 +679,7 @@ document.getElementById('chatForm').onsubmit = async (e) => {
     inp.value = '';
     renderAll();
     try{ await navigator.clipboard.writeText(txt); }catch(_){}
-    showToast('임시 기록됨 · ⚙️ 연결하면 피클에게 바로 전달돼요');
+    showToast('임시 기록됨 · ⚙️ 연결하면 애들에게 바로 전달돼요');
     sendBtn.disabled = false;
   }
 };

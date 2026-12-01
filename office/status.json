@@ -13,8 +13,14 @@
       "status": "active",
       "statusLabel": "가동중",
       "currentTask": "A-Team 비서실 대시보드 구축 및 오라클 클라우드 연동 지원",
-      "updatedAt": "2026-12-01T13:55:00+09:00",
-      "recentLog": "11월 A-Team 월간 평가 반영(지침 v13) 완료 및 통합 비서실 페이지 배포 중"
+      "updatedAt": "2026-12-01T14:27:00+09:00",
+      "recentLog": "11월 A-Team 월간 평가 반영(지침 v13) 완료 및 비서실 개별 뷰 배포",
+      "tasks": [
+        {"id": "#060", "title": "11월 A-Team 월간 역량 평가 및 지침 v13 공지", "state": "done", "summary": "59행 전수 분석 완료 및 #a-team 공지"},
+        {"id": "비서실", "title": "피클·멤버별 비서실 & A-Team 통합 현황판", "state": "doing", "summary": "개별 에이전트 뷰 및 톡방 GitHub 연동"},
+        {"id": "임대주택", "title": "오전 10시 부산·김해·양산 공고 감시", "state": "done", "summary": "12/1 11일 연속 신규 공고 0건 확인"},
+        {"id": "체험단", "title": "매일 10·20시 결과 체크 · 현황판 갱신", "state": "doing", "summary": "카카오 331건 확인 · 무신사 앱 확인 대기"}
+      ]
     },
     {
       "id": "muse",
@@ -27,7 +33,12 @@
       "statusLabel": "status.json 대기",
       "currentTask": "지침 v13 동기화 완료 · 18:00 임대주택 저녁 감시 대기",
       "updatedAt": "2026-12-01T10:34:00+09:00",
-      "recentLog": "[뮤즈] 지침 v13 동기화 완료 · status.json 규격 제출 지시 전달됨"
+      "recentLog": "[뮤즈] 지침 v13 동기화 완료 · #061 status.json 규격 제출 대기 중",
+      "tasks": [
+        {"id": "#061", "title": "A-Team 통합 비서실 status.json 규격 제출", "state": "todo", "summary": "슬랙 #a-team 제출 대기"},
+        {"id": "임대주택", "title": "매일 18:00 부산·김해·양산 저녁 공고 감시", "state": "doing", "summary": "3교대 저녁 담당 가동 중"},
+        {"id": "#055", "title": "SK하이닉스 펀더멘털 · 거시 투자 분석", "state": "done", "summary": "11/25 투자 리포트 보드 반영 완료"}
+      ]
     },
     {
       "id": "instinct",
@@ -40,7 +51,12 @@
       "statusLabel": "가동중",
       "currentTask": "#062 status.json 제출 완료 · 14:00 임대주택 오후 감시",
       "updatedAt": "2026-12-01T14:05:00+09:00",
-      "recentLog": "12/1 10:30 지침 v13 동기화 완료 · #062 status.json 규격 제출 완료"
+      "recentLog": "12/1 10:30 지침 v13 동기화 완료 · #062 status.json 규격 제출 완료",
+      "tasks": [
+        {"id": "#062", "title": "A-Team 통합 비서실 status.json 규격 제출", "state": "done", "summary": "슬랙·노션 제출 완료"},
+        {"id": "#057", "title": "SK하이닉스 수급·모멘텀·일정 분석", "state": "done", "summary": "11/25 기준 보고 완료"},
+        {"id": "#054", "title": "suyeong-strategy.html v28 전수 팩트체크", "state": "done", "summary": "부부 연금 합산·계산기 항목 검산 완료"}
+      ]
     },
     {
       "id": "cue",
@@ -53,7 +69,11 @@
       "statusLabel": "가동중",
       "currentTask": "#063 status.json 제출 및 지침 v13 동기화 완료",
       "updatedAt": "2026-12-01T14:08:18+09:00",
-      "recentLog": "지침 v13 동기화 완료 · #063 status.json 제출 완료"
+      "recentLog": "2026-12-01 14:08 KST: 지침 v13 동기화 완료, #063 status.json 제출. 10분 점검 예약은 삭제 상태.",
+      "tasks": [
+        {"id": "#063", "title": "A-Team 통합 비서실 status.json 제출", "state": "done", "summary": "지침 v13 동기화 후 상태정보 제출 완료"},
+        {"id": "#056", "title": "SK하이닉스 글로벌 피어 · 레드팀 검증", "state": "done", "summary": "11/25 투자 리포트 보드 반영 완료"}
+      ]
     }
   ],
   "highlights": [
@@ -114,12 +134,13 @@
     {"time": "매월 1일 10:00", "agent": "전체", "title": "월간 A-Team 역량 평가 및 역할 조정", "state": "active"}
   ],
   "checklist": [
-    {"id": "c1", "owner": "피클 · 전체", "title": "지침 정본 v13 변경 이력 반영 (뮤즈 완료 · 인스팅트/큐 대기)", "done": false, "tag": "지침 v13"},
-    {"id": "c2", "owner": "뮤즈 · 인스팅트 · 큐", "title": "통합 비서실 status.json 규격 제출 (인스팅트·큐 완료 · 뮤즈 대기)", "done": false, "tag": "협업"},
-    {"id": "c3", "owner": "사용자 확인", "title": "오라클 클라우드 기존 지메일 계정 로그인 확인", "done": false, "tag": "인프라"},
-    {"id": "c4", "owner": "사용자 확인", "title": "무신사 앱 체험단 응모 내역 직접 확인 (11/27·11/30 발표분)", "done": false, "tag": "체험단"},
-    {"id": "c5", "owner": "피클", "title": "11월 A-Team 월간 평가 분석 및 12월 역할 조정안 v13 공지", "done": true, "tag": "완료"},
-    {"id": "c6", "owner": "피클", "title": "연금저축 12월 납입 생략 알림 전달", "done": true, "tag": "완료"}
+    {"id": "c1", "agentId": "all", "owner": "피클 · 전체", "title": "지침 정본 v13 변경 이력 반영 (뮤즈·큐 완료 · 인스팅트 확인)", "done": false, "tag": "지침 v13"},
+    {"id": "c2", "agentId": "muse", "owner": "메타 뮤즈", "title": "통합 비서실 status.json 규격 제출 (인스팅트·큐 완료 · 뮤즈 대기)", "done": false, "tag": "협업"},
+    {"id": "c3", "agentId": "pickle", "owner": "피클 · 사용자", "title": "오라클 클라우드 계정 확인 (잠시 보류)", "done": false, "tag": "인프라"},
+    {"id": "c4", "agentId": "pickle", "owner": "사용자 확인", "title": "무신사 앱 체험단 응모 내역 직접 확인 (11/27·11/30 발표분)", "done": false, "tag": "체험단"},
+    {"id": "c5", "agentId": "pickle", "owner": "피클", "title": "11월 A-Team 월간 평가 분석 및 12월 역할 조정안 v13 공지", "done": true, "tag": "완료"},
+    {"id": "c6", "agentId": "instinct", "owner": "인스팅트", "title": "#062 status.json 규격 제출 완료", "done": true, "tag": "완료"},
+    {"id": "c7", "agentId": "cue", "owner": "큐", "title": "#063 status.json 규격 제출 및 지침 v13 동기화 완료", "done": true, "tag": "완료"}
   ],
   "chat": [
     {
