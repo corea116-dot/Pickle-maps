@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="A-Team 비서실">
+<meta name="theme-color" content="#FBF8F1">
+<link rel="apple-touch-icon" href="room.png">
+<title>A-Team 비서실 · Pickle Office</title>
+<style>
+  :root{
+    --bg:#FBF8F1;
+    --card:#FFFFFF;
+    --soft:#F4EFE4;
+    --line:#EAE2D3;
+    --ink:#1F2937;
+    --muted:#6B7280;
+    --pickle:#0EA5E9;
+    --muse:#8B5CF6;
+    --instinct:#F59E0B;
+    --cue:#10B981;
+    --green:#16A34A;
+    --shadow:0 4px 16px rgba(31,41,55,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",system-ui,sans-serif;
+    line-height:1.45;-webkit-text-size-adjust:100%}
+  .app{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;
+    padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(251,248,241,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    padding:max(12px,env(safe-area-inset-top)) 16px 10px;
+  }
+  .top-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .brand{display:flex;align-items:center;gap:8px}
+  .brand-icon{width:30px;height:30px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+  .brand h1{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .top-actions{display:flex;align-items:center;gap:6px}
+  .live-pill{
+    display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
+    color:var(--green);background:#DCFCE7;padding:4px 9px;border-radius:999px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
+  .btn-icon{
+    border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;
+  }
+  .btn-icon:active{transform:scale(.96)}
+
+  /* Agent chips */
+  .agent-bar{display:flex;gap:6px;overflow-x:auto;padding:9px 0 2px;scrollbar-width:none}
+  .agent-bar::-webkit-scrollbar{display:none}
+  .agent-chip{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:4px 10px 4px 5px;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer;
+  }
+  .agent-chip.selected{border-color:var(--ink);background:var(--soft)}
+  .avatar{
+    width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:800;color:#fff;flex:0 0 auto;
+  }
+
+  /* Main content */
+  main{padding:14px 16px;flex:1}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+
+  /* Room Hero */
+  .hero-card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:14px;box-shadow:var(--shadow);margin-bottom:14px;
+  }
+  .room-wrap{
+    position:relative;border-radius:14px;overflow:hidden;background:#F5EFE6;
+    border:1px solid var(--line);
+  }
+  .room-img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover;max-height:290px}
+  .speech{
+    position:absolute;top:10px;left:10px;right:10px;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:14px;padding:9px 12px;
+    font-size:12.5px;font-weight:600;color:var(--ink);
+    box-shadow:0 4px 12px rgba(0,0,0,.07);
+  }
+  .speech span{color:var(--pickle);font-weight:800}
+
+  .kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .kpi{
+    background:var(--soft);border-radius:12px;padding:10px 8px;text-align:center;
+  }
+  .kpi .num{font-size:18px;font-weight:800;letter-spacing:-.02em}
+  .kpi .lbl{font-size:11px;color:var(--muted);margin-top:2px}
+
+  .sec-title{
+    font-size:13.5px;font-weight:800;color:var(--muted);margin:16px 2px 9px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+
+  /* Cards */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:13px 14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(31,41,55,.03);
+  }
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .card-title{font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:6px}
+  .badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .tone-green{background:#DCFCE7;color:#15803D}
+  .tone-blue{background:#E0F2FE;color:#0369A1}
+  .tone-amber{background:#FEF3C7;color:#B45309}
+  .tone-purple{background:#EDE9FE;color:#6D28D9}
+  .tone-gray{background:#F3F4F6;color:#4B5563}
+  .card-body{font-size:13px;color:#374151}
+  .card-sub{font-size:12px;color:var(--muted);margin-top:5px}
+  .card-link{
+    display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;
+    color:#0369A1;text-decoration:none;
+  }
+
+  /* Agent status list */
+  .agent-row{display:flex;align-items:flex-start;gap:10px}
+  .avatar-lg{
+    width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:800;color:#fff;flex:0 0 auto;margin-top:2px;
+  }
+  .agent-meta{flex:1;min-width:0}
+
+  /* Schedule */
+  .sched-item{display:flex;align-items:center;gap:11px}
+  .sched-time{
+    min-width:74px;font-size:12px;font-weight:800;color:#0369A1;
+    background:#E0F2FE;padding:5px 8px;border-radius:10px;text-align:center;
+  }
+  .sched-time.upcoming{background:#FEF3C7;color:#B45309}
+
+  /* Checklist */
+  .filter-row{display:flex;gap:6px;margin-bottom:10px}
+  .f-btn{
+    border:1px solid var(--line);background:var(--card);color:var(--muted);
+    border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;
+  }
+  .f-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chk-item{display:flex;align-items:flex-start;gap:10px}
+  .chk-box{
+    width:20px;height:20px;border-radius:6px;border:2px solid #CBD5E1;flex:0 0 auto;margin-top:1px;
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;
+  }
+  .chk-box.done{background:var(--green);border-color:var(--green)}
+  .chk-title.done{text-decoration:line-through;color:var(--muted)}
+
+  /* Chat room */
+  .chat-feed{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+  .msg-row{display:flex;gap:8px;align-items:flex-start}
+  .msg-row.user{flex-direction:row-reverse}
+  .msg-bubble{
+    max-width:82%;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:9px 12px;font-size:13px;
+  }
+  .msg-row.user .msg-bubble{background:#E0F2FE;border-color:#BAE6FD}
+  .msg-head{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;display:flex;gap:6px}
+  .mention-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .m-chip{
+    border:1px solid var(--line);background:var(--card);border-radius:999px;
+    padding:4px 10px;font-size:12px;font-weight:700;color:#0369A1;cursor:pointer;
+  }
+  .chat-compose{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;
+    display:flex;gap:8px;align-items:center;
+  }
+  .chat-compose input{
+    flex:1;border:none;outline:none;background:transparent;font-size:13.5px;color:var(--ink);
+  }
+  .send-btn{
+    border:none;background:var(--ink);color:#fff;border-radius:10px;
+    padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer;
+  }
+  .chat-note{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+  .toast{
+    position:fixed;bottom:88px;left:50%;transform:translateX(-50%);
+    background:rgba(17,24,39,.9);color:#fff;padding:8px 14px;border-radius:999px;
+    font-size:12.5px;font-weight:600;z-index:50;display:none;
+  }
+
+  /* Bottom Nav */
+  nav.bottom{
+    position:fixed;bottom:0;left:0;right:0;z-index:30;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);
+    padding:6px 12px calc(8px + env(safe-area-inset-bottom));
+  }
+  .nav-inner{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  .nav-btn{
+    border:none;background:transparent;color:var(--muted);padding:6px 4px;border-radius:12px;
+    display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;cursor:pointer;
+  }
+  .nav-btn .ico{font-size:18px;line-height:1}
+  .nav-btn.active{color:var(--ink);background:var(--soft)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="top-row">
+      <div class="brand">
+        <img class="brand-icon" src="room.png" alt="Pickle Office">
+        <div>
+          <h1>A-Team 비서실</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="live-pill"><span class="dot"></span><span id="syncTime">LIVE</span></span>
+        <button class="btn-icon" id="refreshBtn" type="button">↻ 새로고침</button>
+      </div>
+    </div>
+    <div class="agent-bar" id="agentBar"></div>
+  </header>
+
+  <main>
+    <!-- HOME TAB -->
+    <section class="tab-panel active" id="tab-home">
+      <div class="hero-card">
+        <div class="room-wrap">
+          <img class="room-img" src="room.png" alt="피클 비서실">
+          <div class="speech" id="heroSpeech"><span>피클</span> · 오늘도 현황판 돌아가는 중!</div>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="num" id="kpiAgents">4명</div><div class="lbl">협업 에이전트</div></div>
+          <div class="kpi"><div class="num" id="kpiSched">-</div><div class="lbl">예약 루틴</div></div>
+          <div class="kpi"><div class="num" id="kpiTodo">-</div><div class="lbl">남은 체크</div></div>
+        </div>
+      </div>
+
+      <div class="sec-title"><span>핵심 챙김 현황</span></div>
+      <div id="highlightsList"></div>
+
+      <div class="sec-title"><span>에이전트별 status.json 연동</span></div>
+      <div id="agentsList"></div>
+    </section>
+
+    <!-- SCHEDULE TAB -->
+    <section class="tab-panel" id="tab-schedule">
+      <div class="sec-title"><span>A-Team 통합 스케줄</span></div>
+      <div id="schedulesList"></div>
+    </section>
+
+    <!-- CHECKLIST TAB -->
+    <section class="tab-panel" id="tab-check">
+      <div class="filter-row">
+        <button class="f-btn active" data-filter="all" type="button">전체</button>
+        <button class="f-btn" data-filter="todo" type="button">남은 일</button>
+        <button class="f-btn" data-filter="done" type="button">완료</button>
+      </div>
+      <div id="checklistBox"></div>
+    </section>
+
+    <!-- CHAT TAB -->
+    <section class="tab-panel" id="tab-chat">
+      <div class="chat-feed" id="chatFeed"></div>
+      <div class="mention-bar">
+        <button class="m-chip" data-tag="@피클 " type="button">@피클</button>
+        <button class="m-chip" data-tag="@메타뮤즈 " type="button">@메타뮤즈</button>
+        <button class="m-chip" data-tag="@인스팅트 " type="button">@인스팅트</button>
+        <button class="m-chip" data-tag="@큐 " type="button">@큐</button>
+        <button class="m-chip" data-tag="@전체 " type="button">@전체</button>
+      </div>
+      <form class="chat-compose" id="chatForm">
+        <input id="chatInput" type="text" placeholder="지시 입력 (예: @전체 오늘 요약해 줘)" autocomplete="off">
+        <button class="send-btn" type="submit">전송</button>
+      </form>
+      <div class="chat-note">
+        전송하면 화면 톡방에 바로 기록되고 클립보드에 자동 복사돼요. 피클 채팅창이나 슬랙 <code>#a-team</code>에 붙여넣으면 애들이 주기 체크 때 바로 이어받아요.
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-tab="home" type="button"><span class="ico">🏠</span><span>홈</span></button>
+      <button class="nav-btn" data-tab="schedule" type="button"><span class="ico">📅</span><span>일정</span></button>
+      <button class="nav-btn" data-tab="check" type="button"><span class="ico">✅</span><span>체크</span></button>
+      <button class="nav-btn" data-tab="chat" type="button"><span class="ico">💬</span><span>톡방</span></button>
+    </div>
+  </nav>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STATE = { data: null, selectedAgent: 'all', checkFilter: 'all', localMsgs: [] };
+
+function showToast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(el._t);
+  el._t = setTimeout(()=>{ el.style.display = 'none'; }, 2200);
+}
+
+function fmtTime(iso){
+  if(!iso) return 'LIVE';
+  const d = new Date(iso);
+  if(isNaN(d)) return 'LIVE';
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  const dd = String(d.getDate()).padStart(2,'0');
+  const hh = String(d.getHours()).padStart(2,'0');
+  const mi = String(d.getMinutes()).padStart(2,'0');
+  return `${mm}.${dd} ${hh}:${mi}`;
+}
+
+async function loadStatus(){
+  try{
+    const res = await fetch(`status.json?t=${Date.now()}`, {cache:'no-store'});
+    if(!res.ok) throw new Error('status fetch failed');
+    STATE.data = await res.json();
+    renderAll();
+  }catch(e){
+    showToast('데이터를 불러오지 못했어요');
+  }
+}
+
+function renderAll(){
+  const d = STATE.data;
+  if(!d) return;
+  document.getElementById('syncTime').textContent = fmtTime(d.updatedAt);
+
+  // Agent bar
+  const bar = document.getElementById('agentBar');
+  bar.innerHTML = `<button class="agent-chip ${STATE.selectedAgent==='all'?'selected':''}" data-agent="all" type="button">✨ 전체</button>` +
+    d.agents.map(a => `
+      <button class="agent-chip ${STATE.selectedAgent===a.id?'selected':''}" data-agent="${a.id}" type="button">
+        <span class="avatar" style="background:${a.color}">${a.badge}</span>
+        <span>${a.name}</span>
+      </button>
+    `).join('');
+  bar.querySelectorAll('.agent-chip').forEach(btn => {
+    btn.onclick = () => { STATE.selectedAgent = btn.dataset.agent; renderAll(); };
+  });
+
+  // Hero speech & KPIs
+  const pickle = d.agents.find(a=>a.id==='pickle') || d.agents[0];
+  document.getElementById('heroSpeech').innerHTML = `<span>${pickle.name}</span> · ${pickle.currentTask}`;
+  document.getElementById('kpiAgents').textContent = `${d.agents.length}명`;
+  document.getElementById('kpiSched').textContent = `${d.schedules.length}건`;
+  const todoCount = d.checklist.filter(c=>!c.done).length;
+  document.getElementById('kpiTodo').textContent = `${todoCount}건`;
+
+  // Highlights
+  document.getElementById('highlightsList').innerHTML = d.highlights.map(h => `
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">${h.emoji} ${h.title}</div>
+        <span class="badge tone-${h.badgeTone||'blue'}">${h.badge}</span>
+      </div>
+      <div class="card-body">${h.summary}</div>
+      <div class="card-sub">${h.detail}</div>
+      ${h.link ? `<a class="card-link" href="${h.link}">보드 열기 →</a>` : ''}
+    </div>
+  `).join('');
+
+  // Agents
+  const filteredAgents = STATE.selectedAgent==='all' ? d.agents : d.agents.filter(a=>a.id===STATE.selectedAgent);
+  document.getElementById('agentsList').innerHTML = filteredAgents.map(a => `
+    <div class="card">
+      <div class="agent-row">
+        <div class="avatar-lg" style="background:${a.color}">${a.badge}</div>
+        <div class="agent-meta">
+          <div class="card-head">
+            <div class="card-title">${a.name}</div>
+            <span class="badge ${a.status==='active'?'tone-green':'tone-amber'}">${a.statusLabel}</span>
+          </div>
+          <div class="card-sub" style="margin-top:0;margin-bottom:4px">${a.role}</div>
+          <div class="card-body">${a.currentTask}</div>
+          <div class="card-sub">${a.recentLog}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Schedules
+  document.getElementById('schedulesList').innerHTML = d.schedules.map(s => `
+    <div class="card">
+      <div class="sched-item">
+        <div class="sched-time ${s.state==='upcoming'?'upcoming':''}">${s.time}</div>
+        <div style="flex:1;min-width:0">
+          <div class="card-title" style="font-size:13.5px">${s.title}</div>
+          <div class="card-sub" style="margin-top:2px">담당: ${s.agent}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Checklist
+  const chkItems = d.checklist.filter(c => {
+    if(STATE.checkFilter==='todo') return !c.done;
+    if(STATE.checkFilter==='done') return c.done;
+    return true;
+  });
+  document.getElementById('checklistBox').innerHTML = chkItems.map(c => `
+    <div class="card">
+      <div class="chk-item">
+        <div class="chk-box ${c.done?'done':''}">${c.done?'✓':''}</div>
+        <div style="flex:1;min-width:0">
+          <div class="card-head" style="margin-bottom:2px">
+            <div class="chk-title ${c.done?'done':''}" style="font-size:13.5px;font-weight:700">${c.title}</div>
+            <span class="badge ${c.done?'tone-green':'tone-gray'}">${c.tag}</span>
+          </div>
+          <div class="card-sub" style="margin-top:2px">담당: ${c.owner}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Chat
+  try{
+    STATE.localMsgs = JSON.parse(localStorage.getItem('ateam_local_chat') || '[]');
+  }catch(_){ STATE.localMsgs = []; }
+  const allMsgs = [...d.chat, ...STATE.localMsgs];
+  const agentMap = Object.fromEntries(d.agents.map(a=>[a.id, a]));
+  document.getElementById('chatFeed').innerHTML = allMsgs.map(m => {
+    const isUser = m.agentId === 'user';
+    const ag = agentMap[m.agentId] || {badge:'병', color:'#1F2937'};
+    return `
+      <div class="msg-row ${isUser?'user':''}">
+        ${!isUser ? `<div class="avatar" style="background:${ag.color};width:28px;height:28px;font-size:12px">${ag.badge}</div>` : ''}
+        <div class="msg-bubble">
+          <div class="msg-head"><span>${m.sender}</span><span>${m.time}</span></div>
+          <div>${m.text}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// Nav tabs
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+  };
+});
+
+// Checklist filter
+document.querySelectorAll('.f-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    STATE.checkFilter = btn.dataset.filter;
+    renderAll();
+  };
+});
+
+// Mentions
+document.querySelectorAll('.m-chip').forEach(btn => {
+  btn.onclick = () => {
+    const inp = document.getElementById('chatInput');
+    inp.value = btn.dataset.tag + inp.value;
+    inp.focus();
+  };
+});
+
+// Chat submit
+document.getElementById('chatForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const inp = document.getElementById('chatInput');
+  const txt = inp.value.trim();
+  if(!txt) return;
+  const now = new Date();
+  const time = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  STATE.localMsgs.push({id:'u'+Date.now(), sender:'이병창', agentId:'user', time, text:txt});
+  try{ localStorage.setItem('ateam_local_chat', JSON.stringify(STATE.localMsgs.slice(-30))); }catch(_){}
+  inp.value = '';
+  renderAll();
+  try{
+    await navigator.clipboard.writeText(txt);
+    showToast('톡방 기록 + 클립보드 복사 완료!');
+  }catch(_){
+    showToast('톡방에 기록됐어요!');
+  }
+};
+
+document.getElementById('refreshBtn').onclick = () => {
+  loadStatus();
+  showToast('최신 상태로 새로고침했어요');
+};
+
+loadStatus();
+</script>
+</body>
+</html>
