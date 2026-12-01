@@ -29,14 +29,15 @@
       "role": "심층 리서치 · 기획 · 펀더멘털",
       "color": "#8B5CF6",
       "bg": "#EDE9FE",
-      "status": "waiting_sync",
-      "statusLabel": "status.json 대기",
-      "currentTask": "지침 v13 동기화 완료 · 18:00 임대주택 저녁 감시 대기",
-      "updatedAt": "2026-12-01T10:34:00+09:00",
-      "recentLog": "[뮤즈] 지침 v13 동기화 완료 · #061 status.json 규격 제출 대기 중",
+      "status": "active",
+      "statusLabel": "가동중",
+      "currentTask": "#061 status.json 제출 완료 · 지침 v14 동기화 완료 · 18:00 임대주택 저녁 감시 대기",
+      "updatedAt": "2026-12-01T14:34:00+09:00",
+      "recentLog": "12/1 14:34 지침 v14 동기화 완료 · #061 status.json 규격 제출 완료",
       "tasks": [
-        {"id": "#061", "title": "A-Team 통합 비서실 status.json 규격 제출", "state": "todo", "summary": "슬랙 #a-team 제출 대기"},
+        {"id": "#061", "title": "A-Team 통합 비서실 status.json 제출 및 정기 갱신 세팅", "state": "done", "summary": "status.json 제출 완료, 매일 아침 정기 갱신 세팅"},
         {"id": "임대주택", "title": "매일 18:00 부산·김해·양산 저녁 공고 감시", "state": "doing", "summary": "3교대 저녁 담당 가동 중"},
+        {"id": "#060", "title": "지침변경 v12 반영 체크", "state": "done", "summary": "정본 v12 확인 완료"},
         {"id": "#055", "title": "SK하이닉스 펀더멘털 · 거시 투자 분석", "state": "done", "summary": "11/25 투자 리포트 보드 반영 완료"}
       ]
     },
@@ -134,8 +135,8 @@
     {"time": "매월 1일 10:00", "agent": "전체", "title": "월간 A-Team 역량 평가 및 역할 조정", "state": "active"}
   ],
   "checklist": [
-    {"id": "c1", "agentId": "all", "owner": "피클 · 전체", "title": "지침 정본 v13 변경 이력 반영 (뮤즈·큐 완료 · 인스팅트 확인)", "done": false, "tag": "지침 v13"},
-    {"id": "c2", "agentId": "muse", "owner": "메타 뮤즈", "title": "통합 비서실 status.json 규격 제출 (인스팅트·큐 완료 · 뮤즈 대기)", "done": false, "tag": "협업"},
+    {"id": "c1", "agentId": "all", "owner": "피클 · 전체", "title": "지침 정본 v14 전원 슬랙 동기화 완료 (GitHub 개인정보 금지)", "done": true, "tag": "완료"},
+    {"id": "c2", "agentId": "muse", "owner": "메타 뮤즈", "title": "#061 통합 비서실 status.json 규격 제출 완료", "done": true, "tag": "완료"},
     {"id": "c3", "agentId": "pickle", "owner": "피클 · 사용자", "title": "오라클 클라우드 계정 확인 (잠시 보류)", "done": false, "tag": "인프라"},
     {"id": "c4", "agentId": "pickle", "owner": "사용자 확인", "title": "무신사 앱 체험단 응모 내역 직접 확인 (11/27·11/30 발표분)", "done": false, "tag": "체험단"},
     {"id": "c5", "agentId": "pickle", "owner": "피클", "title": "11월 A-Team 월간 평가 분석 및 12월 역할 조정안 v13 공지", "done": true, "tag": "완료"},
