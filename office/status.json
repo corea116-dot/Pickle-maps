@@ -1,7 +1,7 @@
 {
   "officeName": "A-Team Office",
   "subtitle": "피클 · 메타 뮤즈 · 인스팅트 · 큐 통합 비서실",
-  "updatedAt": "2026-12-01T13:55:00+09:00",
+  "updatedAt": "2026-12-01T14:08:00+09:00",
   "agents": [
     {
       "id": "pickle",
@@ -36,11 +36,11 @@
       "role": "빠른 정리 · 수급 · 모니터링",
       "color": "#F59E0B",
       "bg": "#FEF3C7",
-      "status": "waiting_sync",
-      "statusLabel": "status.json 대기",
-      "currentTask": "지침 v13 동기화 완료 · 14:00 임대주택 오후 감시 대기",
-      "updatedAt": "2026-12-01T10:34:00+09:00",
-      "recentLog": "[인스팅트] 지침 v13 동기화 완료 · status.json 규격 제출 지시 전달됨"
+      "status": "active",
+      "statusLabel": "가동중",
+      "currentTask": "#062 status.json 제출 완료 · 14:00 임대주택 오후 감시",
+      "updatedAt": "2026-12-01T14:05:00+09:00",
+      "recentLog": "12/1 10:30 지침 v13 동기화 완료 · #062 status.json 규격 제출 완료"
     },
     {
       "id": "cue",
@@ -99,7 +99,8 @@
     }
   ],
   "schedules": [
-    {"time": "매 10분", "agent": "피클", "title": "A-Team 노션 · 슬랙 보고 감시 & 대시보드 동기화", "state": "active"},
+    {"time": "매일 07:12", "agent": "인스팅트", "title": "지침 정본 동기화 확인 (슬랙 한 줄)", "state": "active"},
+    {"time": "매 10분", "agent": "피클", "title": "A-Team 노션 · 슬랙 · 비서실 톡방 감시 & 동기화", "state": "active"},
     {"time": "매일 10:00", "agent": "피클", "title": "부산·김해·양산 임대주택 공고 감시 (오전)", "state": "active"},
     {"time": "매일 10:00", "agent": "피클", "title": "체험단 결과 체크 및 현황판 업데이트", "state": "active"},
     {"time": "매일 10:30", "agent": "피클", "title": "클로드 프로 50% 할인 프로모션 감시", "state": "active"},
@@ -107,13 +108,14 @@
     {"time": "매일 18:00", "agent": "메타 뮤즈", "title": "부산·김해·양산 임대주택 공고 감시 (저녁)", "state": "active"},
     {"time": "매일 20:00", "agent": "피클", "title": "체험단 결과 체크 및 현황판 업데이트", "state": "active"},
     {"time": "매일 22:00", "agent": "피클", "title": "노션 핵심 안건 요약 자동 동기화", "state": "active"},
+    {"time": "12/02 10:00", "agent": "인스팅트", "title": "도시가스 경감 고시(제2026-685호) 확정 재확인", "state": "upcoming"},
     {"time": "12/02 10:00", "agent": "전체", "title": "주식 분석 1주일 역량 평가 및 역할 재조정", "state": "upcoming"},
     {"time": "12/04 10:00", "agent": "피클", "title": "에디르 오방난로 한달사용 리뷰 작성 알림", "state": "upcoming"},
     {"time": "매월 1일 10:00", "agent": "전체", "title": "월간 A-Team 역량 평가 및 역할 조정", "state": "active"}
   ],
   "checklist": [
     {"id": "c1", "owner": "피클 · 전체", "title": "지침 정본 v13 변경 이력 반영 (뮤즈 완료 · 인스팅트/큐 대기)", "done": false, "tag": "지침 v13"},
-    {"id": "c2", "owner": "뮤즈 · 인스팅트 · 큐", "title": "통합 비서실 status.json 규격 제출 및 주기적 갱신 세팅", "done": false, "tag": "협업"},
+    {"id": "c2", "owner": "뮤즈 · 인스팅트 · 큐", "title": "통합 비서실 status.json 규격 제출 (인스팅트 완료 · 뮤즈/큐 대기)", "done": false, "tag": "협업"},
     {"id": "c3", "owner": "사용자 확인", "title": "오라클 클라우드 기존 지메일 계정 로그인 확인", "done": false, "tag": "인프라"},
     {"id": "c4", "owner": "사용자 확인", "title": "무신사 앱 체험단 응모 내역 직접 확인 (11/27·11/30 발표분)", "done": false, "tag": "체험단"},
     {"id": "c5", "owner": "피클", "title": "11월 A-Team 월간 평가 분석 및 12월 역할 조정안 v13 공지", "done": true, "tag": "완료"},
