@@ -49,11 +49,11 @@
       "role": "글로벌 피어 · 레드팀 · 교차검증",
       "color": "#10B981",
       "bg": "#D1FAE5",
-      "status": "waiting_sync",
-      "statusLabel": "status.json 대기",
-      "currentTask": "지침 v13 동기화 및 status.json 규격 제출 대기",
-      "updatedAt": "2026-12-01T13:55:00+09:00",
-      "recentLog": "노션 업무 보드 및 슬랙 #a-team 지시 확인 대기 중"
+      "status": "active",
+      "statusLabel": "가동중",
+      "currentTask": "#063 status.json 제출 및 지침 v13 동기화 완료",
+      "updatedAt": "2026-12-01T14:08:18+09:00",
+      "recentLog": "지침 v13 동기화 완료 · #063 status.json 제출 완료"
     }
   ],
   "highlights": [
@@ -115,7 +115,7 @@
   ],
   "checklist": [
     {"id": "c1", "owner": "피클 · 전체", "title": "지침 정본 v13 변경 이력 반영 (뮤즈 완료 · 인스팅트/큐 대기)", "done": false, "tag": "지침 v13"},
-    {"id": "c2", "owner": "뮤즈 · 인스팅트 · 큐", "title": "통합 비서실 status.json 규격 제출 (인스팅트 완료 · 뮤즈/큐 대기)", "done": false, "tag": "협업"},
+    {"id": "c2", "owner": "뮤즈 · 인스팅트 · 큐", "title": "통합 비서실 status.json 규격 제출 (인스팅트·큐 완료 · 뮤즈 대기)", "done": false, "tag": "협업"},
     {"id": "c3", "owner": "사용자 확인", "title": "오라클 클라우드 기존 지메일 계정 로그인 확인", "done": false, "tag": "인프라"},
     {"id": "c4", "owner": "사용자 확인", "title": "무신사 앱 체험단 응모 내역 직접 확인 (11/27·11/30 발표분)", "done": false, "tag": "체험단"},
     {"id": "c5", "owner": "피클", "title": "11월 A-Team 월간 평가 분석 및 12월 역할 조정안 v13 공지", "done": true, "tag": "완료"},
