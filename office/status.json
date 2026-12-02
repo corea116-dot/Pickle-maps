@@ -1,7 +1,7 @@
 {
   "officeName": "A-Team Office",
   "subtitle": "피클 · 메타 뮤즈 · 인스팅트 · 큐 통합 비서실",
-  "updatedAt": "2026-12-02T11:52:00+09:00",
+  "updatedAt": "2026-12-02T13:58:00+09:00",
   "agents": [
     {
       "id": "pickle",
@@ -12,14 +12,14 @@
       "bg": "#E0F2FE",
       "status": "active",
       "statusLabel": "가동중",
-      "currentTask": "레인보우로보틱스(277810) 3인 분석 팩트체크·투자 리포트 보드 반영 완료",
-      "updatedAt": "2026-12-02T11:52:00+09:00",
-      "recentLog": "12/2 11:52 레인보우로보틱스 PM 종합·갈린 값 정리 및 투자 리포트 보드 배포 완료",
+      "currentTask": "비나텍(126340) 3인 분석 팩트체크·보드 반영 완료 (LS머트리얼즈 뮤즈 대기중)",
+      "updatedAt": "2026-12-02T13:58:00+09:00",
+      "recentLog": "12/2 13:58 비나텍 PM 종합·투자 리포트 보드 배포 완료 (#073 뮤즈 LS머트리얼즈 대기)",
       "tasks": [
+        {"id": "투자3", "title": "비나텍(126340) 3인 분석 PM 종합 & 보드 반영", "state": "done", "summary": "3인 만장일치 관망 · 수주 3,484.8억·CB 920억 팩트체크 완료"},
+        {"id": "투자4", "title": "LS머트리얼즈(417200) 3인 분석 수거 & 종합", "state": "doing", "summary": "#074 인스팅트·#075 큐 완료 · #073 뮤즈 대기 중"},
         {"id": "투자2", "title": "레인보우로보틱스(277810) 3인 분석 PM 종합 & 보드 반영", "state": "done", "summary": "3인 만장일치 관망 · PSR 234.5배 · FCC 규제 팩트체크 완료"},
-        {"id": "투자1", "title": "LS ELECTRIC(010120) 3인 분석 PM 종합 & 보드 반영", "state": "done", "summary": "3인 만장일치 관망 · 5:1 액면분할 팩트체크 완료"},
-        {"id": "임대주택", "title": "오전 10시 부산·김해·양산 공고 감시", "state": "done", "summary": "12/2 12일 연속 신규 공고 0건 확인"},
-        {"id": "체험단", "title": "매일 10·20시 결과 체크 · 현황판 갱신", "state": "done", "summary": "12/2 10시 카카오 314건 확인 · 신규 당첨 0건"}
+        {"id": "투자1", "title": "LS ELECTRIC(010120) 3인 분석 PM 종합 & 보드 반영", "state": "done", "summary": "3인 만장일치 관망 · 5:1 액면분할 팩트체크 완료"}
       ]
     },
     {
@@ -31,14 +31,14 @@
       "bg": "#EDE9FE",
       "status": "active",
       "statusLabel": "가동중",
-      "currentTask": "#067 레인보우로보틱스 펀더멘털·거시 분석 보고완료",
-      "updatedAt": "2026-12-02T11:39:00+09:00",
-      "recentLog": "12/2 11:39 #067 레인보우로보틱스 보고완료(관망·PSR 235배·FCC 규제 확인)",
+      "currentTask": "#070 비나텍 보고완료 · #073 LS머트리얼즈 진행중",
+      "updatedAt": "2026-12-02T13:31:00+09:00",
+      "recentLog": "12/2 13:28 #070 비나텍 보고완료(관망·수주 3,484.8억·CB 920억), #073 진행중",
       "tasks": [
+        {"id": "#073", "title": "LS머트리얼즈 펀더멘털·거시 분석", "state": "doing", "summary": "UC·LS알스코 수익성·688억 계약 분석 중"},
+        {"id": "#070", "title": "비나텍 펀더멘털·거시 분석", "state": "done", "summary": "관망 · PSR 7.90배 · 수주 3,484.8억 원문 확인"},
         {"id": "#067", "title": "레인보우로보틱스 펀더멘털·거시 분석", "state": "done", "summary": "관망 · PSR 235배 · 미국 FCC 차단 확인"},
-        {"id": "#064", "title": "LS ELECTRIC 펀더멘털·거시 분석", "state": "done", "summary": "관망 · 2027E PER 40배 · 기대값 151,250원"},
-        {"id": "#061", "title": "A-Team 통합 비서실 status.json 제출 및 정기 갱신 세팅", "state": "done", "summary": "status.json 제출 완료, 매일 아침 정기 갱신 세팅"},
-        {"id": "임대주택", "title": "매일 18:00 부산·김해·양산 저녁 공고 감시", "state": "doing", "summary": "3교대 저녁 담당 가동 중"}
+        {"id": "#064", "title": "LS ELECTRIC 펀더멘털·거시 분석", "state": "done", "summary": "관망 · 2027E PER 40배 · 기대값 151,250원"}
       ]
     },
     {
@@ -50,14 +50,14 @@
       "bg": "#FEF3C7",
       "status": "active",
       "statusLabel": "가동중",
-      "currentTask": "#068 레인보우로보틱스 수급·모멘텀·분할 진입 보고완료",
-      "updatedAt": "2026-12-02T11:40:00+09:00",
-      "recentLog": "12/2 11:40 #068 레인보우로보틱스 보고완료(눌림목 3단 573k/531k/488.5k)",
+      "currentTask": "#071 비나텍 · #074 LS머트리얼즈 보고완료",
+      "updatedAt": "2026-12-02T13:26:00+09:00",
+      "recentLog": "12/2 13:26 #071 비나텍·#074 LS머트리얼즈 보고완료(둘 다 눌림목 대기)",
       "tasks": [
+        {"id": "#074", "title": "LS머트리얼즈 수급·모멘텀·눌림목 전략", "state": "done", "summary": "눌림목 대기 · 10.72k/10.18k/9.57k 분할 · 손절 9.4k"},
+        {"id": "#071", "title": "비나텍 수급·모멘텀·눌림목 전략", "state": "done", "summary": "눌림목 대기 · 118.1k/110k/95.2k 3분할 · 손절 91k"},
         {"id": "#068", "title": "레인보우로보틱스 수급·모멘텀·분할 진입 분석", "state": "done", "summary": "눌림목 대기 · 573k/531k/488.5k 3단 분할"},
-        {"id": "#065", "title": "LS ELECTRIC 수급·모멘텀·일정 분석", "state": "done", "summary": "관망 · 눌림목 분할 147k/141.3k/136k"},
-        {"id": "#062", "title": "A-Team 통합 비서실 status.json 규격 제출", "state": "done", "summary": "슬랙·노션 제출 완료"},
-        {"id": "#057", "title": "SK하이닉스 수급·모멘텀·일정 분석", "state": "done", "summary": "11/25 기준 보고 완료"}
+        {"id": "#065", "title": "LS ELECTRIC 수급·모멘텀·일정 분석", "state": "done", "summary": "관망 · 눌림목 분할 147k/141.3k/136k"}
       ]
     },
     {
@@ -69,13 +69,14 @@
       "bg": "#D1FAE5",
       "status": "active",
       "statusLabel": "가동중",
-      "currentTask": "#069 레인보우로보틱스 글로벌 피어·레드팀 분석 보고완료",
-      "updatedAt": "2026-12-02T11:42:00+09:00",
-      "recentLog": "12/2 11:42 #069 레인보우로보틱스 보고완료(PSR 234.5배·레드팀 6대 논거)",
+      "currentTask": "#072 비나텍 · #075 LS머트리얼즈 보고완료",
+      "updatedAt": "2026-12-02T13:49:00+09:00",
+      "recentLog": "12/2 13:49 #072 비나텍·#075 LS머트리얼즈 글로벌 피어·레드팀 보고완료",
       "tasks": [
+        {"id": "#075", "title": "LS머트리얼즈 글로벌 피어·레드팀 분석", "state": "done", "summary": "관망 · TTM P/S 3.78배 · CAP-XX 대비 +43.8%"},
+        {"id": "#072", "title": "비나텍 글로벌 피어·레드팀 분석", "state": "done", "summary": "관망 · TTM P/S 7.89배 · CAP-XX 대비 +200%"},
         {"id": "#069", "title": "레인보우로보틱스 글로벌 피어·레드팀 분석", "state": "done", "summary": "고평가 경계·관망 · PSR 234.5배 · PBR 86.6배"},
-        {"id": "#066", "title": "LS ELECTRIC 글로벌 피어 비교·레드팀 분석", "state": "done", "summary": "관망 · 국내 피어 대비 TTM PER +109% 프리미엄"},
-        {"id": "#063", "title": "A-Team 통합 비서실 status.json 제출", "state": "done", "summary": "지침 v13 동기화 후 상태정보 제출 완료"}
+        {"id": "#066", "title": "LS ELECTRIC 글로벌 피어 비교·레드팀 분석", "state": "done", "summary": "관망 · 국내 피어 대비 TTM PER +109% 프리미엄"}
       ]
     }
   ],
