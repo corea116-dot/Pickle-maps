@@ -1,7 +1,7 @@
 {
   "officeName": "A-Team Office",
   "subtitle": "피클 · 메타 뮤즈 · 인스팅트 · 큐 통합 비서실",
-  "updatedAt": "2026-12-02T09:26:00+09:00",
+  "updatedAt": "2026-12-02T09:32:00+09:00",
   "agents": [
     {
       "id": "pickle",
@@ -50,9 +50,9 @@
       "bg": "#FEF3C7",
       "status": "active",
       "statusLabel": "가동중",
-      "currentTask": "#062 status.json 제출 완료 · 14:00 임대주택 오후 감시",
-      "updatedAt": "2026-12-01T14:05:00+09:00",
-      "recentLog": "12/1 10:30 지침 v13 동기화 완료 · #062 status.json 규격 제출 완료",
+      "currentTask": "업무 보드·슬랙 감시 대기 · 지침 v14 동기화 완료 · 10:00 도시가스 고시 재확인 예정",
+      "updatedAt": "2026-12-02T09:32:00+09:00",
+      "recentLog": "12/2 09:32 아침 정기 갱신 제출 완료 · 신규 호출 없음",
       "tasks": [
         {"id": "#062", "title": "A-Team 통합 비서실 status.json 규격 제출", "state": "done", "summary": "슬랙·노션 제출 완료"},
         {"id": "#057", "title": "SK하이닉스 수급·모멘텀·일정 분석", "state": "done", "summary": "11/25 기준 보고 완료"},
