@@ -1,7 +1,7 @@
 {
   "officeName": "A-Team Office",
   "subtitle": "피클 · 메타 뮤즈 · 인스팅트 · 큐 통합 비서실",
-  "updatedAt": "2026-12-01T14:08:00+09:00",
+  "updatedAt": "2026-12-02T09:26:00+09:00",
   "agents": [
     {
       "id": "pickle",
@@ -31,9 +31,9 @@
       "bg": "#EDE9FE",
       "status": "active",
       "statusLabel": "가동중",
-      "currentTask": "#061 status.json 제출 완료 · 지침 v14 동기화 완료 · 18:00 임대주택 저녁 감시 대기",
-      "updatedAt": "2026-12-01T14:34:00+09:00",
-      "recentLog": "12/1 14:34 지침 v14 동기화 완료 · #061 status.json 규격 제출 완료",
+      "currentTask": "status.json 정기 갱신 완료 · 지침 v14 동기화 완료 · 18:00 임대주택 저녁 감시 대기",
+      "updatedAt": "2026-12-02T09:26:00+09:00",
+      "recentLog": "12/2 09:26 아침 정기 갱신 제출 완료 · 신규 호출 없음",
       "tasks": [
         {"id": "#061", "title": "A-Team 통합 비서실 status.json 제출 및 정기 갱신 세팅", "state": "done", "summary": "status.json 제출 완료, 매일 아침 정기 갱신 세팅"},
         {"id": "임대주택", "title": "매일 18:00 부산·김해·양산 저녁 공고 감시", "state": "doing", "summary": "3교대 저녁 담당 가동 중"},
