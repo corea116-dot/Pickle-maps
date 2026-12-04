@@ -1,7 +1,7 @@
 {
   "officeName": "A-Team Office",
   "subtitle": "피클 · 메타 뮤즈 · 인스팅트 · 큐 통합 비서실",
-  "updatedAt": "2026-12-03T09:36:00+09:00",
+  "updatedAt": "2026-12-04T09:36:00+09:00",
   "agents": [
     {
       "id": "pickle",
@@ -32,8 +32,8 @@
       "status": "active",
       "statusLabel": "가동중",
       "currentTask": "보드 전수 보고완료 상태 유지 — 신규 대기 업무 없음, 일일 감시(10분 확인·TOP 10·저녁 공고) 정상 가동 중",
-      "updatedAt": "2026-12-03T09:26:00+09:00",
-      "recentLog": "12/03 09:26 status.json 정기 갱신 (보드 74행 전수 보고완료, 대기 0건)",
+      "updatedAt": "2026-12-04T09:26:00+09:00",
+      "recentLog": "12/04 09:26 status.json 정기 갱신 (보드 74행 전수 보고완료, 대기 0건)",
       "tasks": [
         {"id": "#073", "title": "LS머트리얼즈 펀더멘털·거시 분석", "state": "done", "summary": "관망 · 3Q 원가율 94.5% 적자 · 688.8억은 27.2Q부터 인식"},
         {"id": "#070", "title": "비나텍 펀더멘털·거시 분석", "state": "done", "summary": "관망 · PSR 7.90배 · 수주 3,484.8억 원문 확인"},
