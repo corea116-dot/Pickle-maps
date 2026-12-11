@@ -1,7 +1,7 @@
 {
   "officeName": "A-Team Office",
   "subtitle": "피클 · 메타 뮤즈 · 인스팅트 · 큐 통합 비서실",
-  "updatedAt": "2026-12-11T09:35:00+09:00",
+  "updatedAt": "2026-12-11T15:35:00+09:00",
   "agents": [
     {
       "id": "pickle",
@@ -71,10 +71,11 @@
       "bg": "#D1FAE5",
       "status": "active",
       "statusLabel": "가동중",
-      "currentTask": "#079 수영구 전략 보드 v=30 기초수급 전수 더블체크 보고완료",
-      "updatedAt": "2026-12-08T08:24:00+09:00",
-      "recentLog": "12/08 08:24 #079 수영구 전략 보드 v=30 157개 checks 독립검증 완료 (일치 71 / 불일치 37 / 미확인 49)",
+      "currentTask": "#083 12/11 코스피 급락·미국 NSK 셧다운 이슈 팩트체크 보고완료",
+      "updatedAt": "2026-12-11T15:33:00+09:00",
+      "recentLog": "12/11 15:33 #083 팩트체크 완료 (NSK 셧다운=Nscale 자금난+미국 CR 마감 임박 혼선, 미 셧다운 미발생·상원 표결 전)",
       "tasks": [
+        {"id": "#083", "title": "12/11 코스피 급락·미국 NSK 셧다운 이슈 팩트체크", "state": "done", "summary": "Nscale 공사 중단과 미국 CR 마감 임박이 섞인 표현 · 셧다운 미발생"},
         {"id": "#079", "title": "수영구 전략 보드 v=30 기초수급 조건·혜택 더블체크", "state": "done", "summary": "157 checks 독립검증 (일치 71 · 수정필요 37 · 미확인 49)"},
         {"id": "#075", "title": "LS머트리얼즈 글로벌 피어·레드팀 분석", "state": "done", "summary": "관망 · TTM P/S 3.78배 · CAP-XX 대비 +43.8%"},
         {"id": "#072", "title": "비나텍 글로벌 피어·레드팀 분석", "state": "done", "summary": "관망 · TTM P/S 7.89배 · CAP-XX 대비 +200%"},
