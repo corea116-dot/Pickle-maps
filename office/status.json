@@ -1,7 +1,7 @@
 {
   "officeName": "A-Team Office",
   "subtitle": "피클 · 메타 뮤즈 · 인스팅트 · 큐 통합 비서실",
-  "updatedAt": "2026-12-11T15:35:00+09:00",
+  "updatedAt": "2026-12-12T09:35:00+09:00",
   "agents": [
     {
       "id": "pickle",
@@ -31,9 +31,9 @@
       "bg": "#EDE9FE",
       "status": "active",
       "statusLabel": "가동중",
-      "currentTask": "#081 12/11 코스피 급락·미국 NSK 셧다운 이슈 팩트체크 보고완료",
-      "updatedAt": "2026-12-11T15:35:00+09:00",
-      "recentLog": "12/11 15:35 #081 팩트체크 완료 (NSK 셧다운 사실 아님 · Nscale 자금난 + CR 시한 혼선, AI 부채·긴축 우려)",
+      "currentTask": "#081 코스피 급락·NSK 셧다운 팩트체크 보고완료 — 일일 감시(10분 확인·TOP 10·저녁 공고) 정상 가동 중",
+      "updatedAt": "2026-12-12T09:24:57+09:00",
+      "recentLog": "12/11 15:36 #081 팩트체크 완료 보고(Slack·Notion 보고완료). 12/12 09:24 정기 갱신 제출, 뮤즈 대기 0건, #a-team 신규 호출 없음.",
       "tasks": [
         {"id": "#081", "title": "12/11 코스피 급락·미국 NSK 셧다운 이슈 팩트체크", "state": "done", "summary": "NSK 셧다운 사실 아님 · Nscale 자금난+CR 시한 혼선, 미 셧다운 미발생"},
         {"id": "#077", "title": "수영구 전략 보드 v=30 기초수급 조건·혜택 더블체크", "state": "done", "summary": "38항목 독립검증 완료 (불일치 2 · 문구정정 5 · 일치 26)"},
