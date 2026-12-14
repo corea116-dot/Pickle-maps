@@ -1,7 +1,7 @@
 {
   "officeName": "A-Team Office",
   "subtitle": "피클 · 메타 뮤즈 · 인스팅트 · 큐 통합 비서실",
-  "updatedAt": "2026-12-13T09:35:00+09:00",
+  "updatedAt": "2026-12-14T09:35:00+09:00",
   "agents": [
     {
       "id": "pickle",
@@ -16,10 +16,30 @@
       "updatedAt": "2026-12-02T14:22:00+09:00",
       "recentLog": "12/2 14:22 LS머트리얼즈 3인 만장일치 관망 PM 종합·보드 배포 완료",
       "tasks": [
-        {"id": "투자4", "title": "LS머트리얼즈(417200) 3인 분석 PM 종합 & 보드 반영", "state": "done", "summary": "3인 만장일치 관망 · 블룸에너지 첫 출하·27.2Q 인식 팩트체크 완료"},
-        {"id": "투자3", "title": "비나텍(126340) 3인 분석 PM 종합 & 보드 반영", "state": "done", "summary": "3인 만장일치 관망 · 수주 3,484.8억·CB 920억 팩트체크 완료"},
-        {"id": "투자2", "title": "레인보우로보틱스(277810) 3인 분석 PM 종합 & 보드 반영", "state": "done", "summary": "3인 만장일치 관망 · PSR 234.5배 · FCC 규제 팩트체크 완료"},
-        {"id": "투자1", "title": "LS ELECTRIC(010120) 3인 분석 PM 종합 & 보드 반영", "state": "done", "summary": "3인 만장일치 관망 · 5:1 액면분할 팩트체크 완료"}
+        {
+          "id": "투자4",
+          "title": "LS머트리얼즈(417200) 3인 분석 PM 종합 & 보드 반영",
+          "state": "done",
+          "summary": "3인 만장일치 관망 · 블룸에너지 첫 출하·27.2Q 인식 팩트체크 완료"
+        },
+        {
+          "id": "투자3",
+          "title": "비나텍(126340) 3인 분석 PM 종합 & 보드 반영",
+          "state": "done",
+          "summary": "3인 만장일치 관망 · 수주 3,484.8억·CB 920억 팩트체크 완료"
+        },
+        {
+          "id": "투자2",
+          "title": "레인보우로보틱스(277810) 3인 분석 PM 종합 & 보드 반영",
+          "state": "done",
+          "summary": "3인 만장일치 관망 · PSR 234.5배 · FCC 규제 팩트체크 완료"
+        },
+        {
+          "id": "투자1",
+          "title": "LS ELECTRIC(010120) 3인 분석 PM 종합 & 보드 반영",
+          "state": "done",
+          "summary": "3인 만장일치 관망 · 5:1 액면분할 팩트체크 완료"
+        }
       ]
     },
     {
@@ -32,15 +52,45 @@
       "status": "active",
       "statusLabel": "가동중",
       "currentTask": "#081 코스피 급락·NSK 셧다운 팩트체크 보고완료 — 일일 감시(10분 확인·TOP 10·저녁 공고) 정상 가동 중",
-      "updatedAt": "2026-12-13T09:25:10+09:00",
-      "recentLog": "12/11 15:36 #081 팩트체크 완료 보고(Slack·Notion 보고완료). 12/13 09:25 정기 갱신 제출, 뮤즈 대기 0건, #a-team 신규 호출 없음.",
+      "updatedAt": "2026-12-14T09:26:54+09:00",
+      "recentLog": "12/11 15:36 #081 팩트체크 완료 보고(Slack·Notion 보고완료). 12/14 09:26 정기 갱신 제출, 뮤즈 대기 0건, #a-team 신규 호출 없음.",
       "tasks": [
-        {"id": "#081", "title": "12/11 코스피 급락·미국 NSK 셧다운 이슈 팩트체크", "state": "done", "summary": "NSK 셧다운 사실 아님 · Nscale 자금난+CR 시한 혼선, 미 셧다운 미발생"},
-        {"id": "#077", "title": "수영구 전략 보드 v=30 기초수급 조건·혜택 더블체크", "state": "done", "summary": "38항목 독립검증 완료 (불일치 2 · 문구정정 5 · 일치 26)"},
-        {"id": "#073", "title": "LS머트리얼즈 펀더멘털·거시 분석", "state": "done", "summary": "관망 · 3Q 원가율 94.5% 적자 · 688.8억은 27.2Q부터 인식"},
-        {"id": "#070", "title": "비나텍 펀더멘털·거시 분석", "state": "done", "summary": "관망 · PSR 7.90배 · 수주 3,484.8억 원문 확인"},
-        {"id": "#067", "title": "레인보우로보틱스 펀더멘털·거시 분석", "state": "done", "summary": "관망 · PSR 235배 · 미국 FCC 차단 확인"},
-        {"id": "#064", "title": "LS ELECTRIC 펀더멘털·거시 분석", "state": "done", "summary": "관망 · 2027E PER 40배 · 기대값 151,250원"}
+        {
+          "id": "#081",
+          "title": "12/11 코스피 급락·미국 NSK 셧다운 이슈 팩트체크",
+          "state": "done",
+          "summary": "NSK 셧다운 사실 아님 · Nscale 자금난+CR 시한 혼선, 미 셧다운 미발생"
+        },
+        {
+          "id": "#077",
+          "title": "수영구 전략 보드 v=30 기초수급 조건·혜택 더블체크",
+          "state": "done",
+          "summary": "38항목 독립검증 완료 (불일치 2 · 문구정정 5 · 일치 26)"
+        },
+        {
+          "id": "#073",
+          "title": "LS머트리얼즈 펀더멘털·거시 분석",
+          "state": "done",
+          "summary": "관망 · 3Q 원가율 94.5% 적자 · 688.8억은 27.2Q부터 인식"
+        },
+        {
+          "id": "#070",
+          "title": "비나텍 펀더멘털·거시 분석",
+          "state": "done",
+          "summary": "관망 · PSR 7.90배 · 수주 3,484.8억 원문 확인"
+        },
+        {
+          "id": "#067",
+          "title": "레인보우로보틱스 펀더멘털·거시 분석",
+          "state": "done",
+          "summary": "관망 · PSR 235배 · 미국 FCC 차단 확인"
+        },
+        {
+          "id": "#064",
+          "title": "LS ELECTRIC 펀더멘털·거시 분석",
+          "state": "done",
+          "summary": "관망 · 2027E PER 40배 · 기대값 151,250원"
+        }
       ]
     },
     {
@@ -56,12 +106,42 @@
       "updatedAt": "2026-12-11T15:37:00+09:00",
       "recentLog": "12/11 15:37 #082 팩트체크 완료 (코스피 종가 5,064.32 -5.36% 확인 · Nscale 자금난+CR 마감 혼선)",
       "tasks": [
-        {"id": "#082", "title": "12/11 코스피 급락·미국 NSK 셧다운 이슈 팩트체크", "state": "done", "summary": "코스피 종가 5,064.32(-5.36%) · Nscale 자금난+CPI·연준 긴축이 주원인"},
-        {"id": "#078", "title": "수영구 전략 보드 v=30 기초수급 조건·혜택 더블체크", "state": "done", "summary": "공식 대조 숫자 일치 · 정정 후보 2건(반올림·자동차 특례)"},
-        {"id": "#074", "title": "LS머트리얼즈 수급·모멘텀·눌림목 전략", "state": "done", "summary": "눌림목 대기 · 10.72k/10.18k/9.57k 분할 · 손절 9.4k"},
-        {"id": "#071", "title": "비나텍 수급·모멘텀·눌림목 전략", "state": "done", "summary": "눌림목 대기 · 118.1k/110k/95.2k 3분할 · 손절 91k"},
-        {"id": "#068", "title": "레인보우로보틱스 수급·모멘텀·분할 진입 분석", "state": "done", "summary": "눌림목 대기 · 573k/531k/488.5k 3단 분할"},
-        {"id": "#065", "title": "LS ELECTRIC 수급·모멘텀·일정 분석", "state": "done", "summary": "관망 · 눌림목 분할 147k/141.3k/136k"}
+        {
+          "id": "#082",
+          "title": "12/11 코스피 급락·미국 NSK 셧다운 이슈 팩트체크",
+          "state": "done",
+          "summary": "코스피 종가 5,064.32(-5.36%) · Nscale 자금난+CPI·연준 긴축이 주원인"
+        },
+        {
+          "id": "#078",
+          "title": "수영구 전략 보드 v=30 기초수급 조건·혜택 더블체크",
+          "state": "done",
+          "summary": "공식 대조 숫자 일치 · 정정 후보 2건(반올림·자동차 특례)"
+        },
+        {
+          "id": "#074",
+          "title": "LS머트리얼즈 수급·모멘텀·눌림목 전략",
+          "state": "done",
+          "summary": "눌림목 대기 · 10.72k/10.18k/9.57k 분할 · 손절 9.4k"
+        },
+        {
+          "id": "#071",
+          "title": "비나텍 수급·모멘텀·눌림목 전략",
+          "state": "done",
+          "summary": "눌림목 대기 · 118.1k/110k/95.2k 3분할 · 손절 91k"
+        },
+        {
+          "id": "#068",
+          "title": "레인보우로보틱스 수급·모멘텀·분할 진입 분석",
+          "state": "done",
+          "summary": "눌림목 대기 · 573k/531k/488.5k 3단 분할"
+        },
+        {
+          "id": "#065",
+          "title": "LS ELECTRIC 수급·모멘텀·일정 분석",
+          "state": "done",
+          "summary": "관망 · 눌림목 분할 147k/141.3k/136k"
+        }
       ]
     },
     {
@@ -77,12 +157,42 @@
       "updatedAt": "2026-12-11T15:33:00+09:00",
       "recentLog": "12/11 15:33 #083 팩트체크 완료 (NSK 셧다운=Nscale 자금난+미국 CR 마감 임박 혼선, 미 셧다운 미발생·상원 표결 전)",
       "tasks": [
-        {"id": "#083", "title": "12/11 코스피 급락·미국 NSK 셧다운 이슈 팩트체크", "state": "done", "summary": "Nscale 공사 중단과 미국 CR 마감 임박이 섞인 표현 · 셧다운 미발생"},
-        {"id": "#079", "title": "수영구 전략 보드 v=30 기초수급 조건·혜택 더블체크", "state": "done", "summary": "157 checks 독립검증 (일치 71 · 수정필요 37 · 미확인 49)"},
-        {"id": "#075", "title": "LS머트리얼즈 글로벌 피어·레드팀 분석", "state": "done", "summary": "관망 · TTM P/S 3.78배 · CAP-XX 대비 +43.8%"},
-        {"id": "#072", "title": "비나텍 글로벌 피어·레드팀 분석", "state": "done", "summary": "관망 · TTM P/S 7.89배 · CAP-XX 대비 +200%"},
-        {"id": "#069", "title": "레인보우로보틱스 글로벌 피어·레드팀 분석", "state": "done", "summary": "고평가 경계·관망 · PSR 234.5배 · PBR 86.6배"},
-        {"id": "#066", "title": "LS ELECTRIC 글로벌 피어 비교·레드팀 분석", "state": "done", "summary": "관망 · 국내 피어 대비 TTM PER +109% 프리미엄"}
+        {
+          "id": "#083",
+          "title": "12/11 코스피 급락·미국 NSK 셧다운 이슈 팩트체크",
+          "state": "done",
+          "summary": "Nscale 공사 중단과 미국 CR 마감 임박이 섞인 표현 · 셧다운 미발생"
+        },
+        {
+          "id": "#079",
+          "title": "수영구 전략 보드 v=30 기초수급 조건·혜택 더블체크",
+          "state": "done",
+          "summary": "157 checks 독립검증 (일치 71 · 수정필요 37 · 미확인 49)"
+        },
+        {
+          "id": "#075",
+          "title": "LS머트리얼즈 글로벌 피어·레드팀 분석",
+          "state": "done",
+          "summary": "관망 · TTM P/S 3.78배 · CAP-XX 대비 +43.8%"
+        },
+        {
+          "id": "#072",
+          "title": "비나텍 글로벌 피어·레드팀 분석",
+          "state": "done",
+          "summary": "관망 · TTM P/S 7.89배 · CAP-XX 대비 +200%"
+        },
+        {
+          "id": "#069",
+          "title": "레인보우로보틱스 글로벌 피어·레드팀 분석",
+          "state": "done",
+          "summary": "고평가 경계·관망 · PSR 234.5배 · PBR 86.6배"
+        },
+        {
+          "id": "#066",
+          "title": "LS ELECTRIC 글로벌 피어 비교·레드팀 분석",
+          "state": "done",
+          "summary": "관망 · 국내 피어 대비 TTM PER +109% 프리미엄"
+        }
       ]
     }
   ],
@@ -129,28 +239,142 @@
     }
   ],
   "schedules": [
-    {"time": "매일 07:12", "agent": "인스팅트", "title": "지침 정본 동기화 확인 (슬랙 한 줄)", "state": "active"},
-    {"time": "매 10분", "agent": "피클", "title": "A-Team 노션 · 슬랙 · 비서실 톡방 감시 & 동기화", "state": "active"},
-    {"time": "매일 10:00", "agent": "피클", "title": "부산·김해·양산 임대주택 공고 감시 (오전)", "state": "active"},
-    {"time": "매일 10:00", "agent": "피클", "title": "체험단 결과 체크 및 현황판 업데이트", "state": "active"},
-    {"time": "매일 10:30", "agent": "피클", "title": "클로드 프로 50% 할인 프로모션 감시", "state": "active"},
-    {"time": "매일 14:00", "agent": "인스팅트", "title": "부산·김해·양산 임대주택 공고 감시 (오후)", "state": "active"},
-    {"time": "매일 18:00", "agent": "메타 뮤즈", "title": "부산·김해·양산 임대주택 공고 감시 (저녁)", "state": "active"},
-    {"time": "매일 20:00", "agent": "피클", "title": "체험단 결과 체크 및 현황판 업데이트", "state": "active"},
-    {"time": "매일 22:00", "agent": "피클", "title": "노션 핵심 안건 요약 자동 동기화", "state": "active"},
-    {"time": "12/02 10:00", "agent": "인스팅트", "title": "도시가스 경감 고시(제2026-685호) 확정 재확인", "state": "upcoming"},
-    {"time": "12/02 10:00", "agent": "전체", "title": "주식 분석 1주일 역량 평가 및 역할 재조정", "state": "upcoming"},
-    {"time": "12/04 10:00", "agent": "피클", "title": "에디르 오방난로 한달사용 리뷰 작성 알림", "state": "upcoming"},
-    {"time": "매월 1일 10:00", "agent": "전체", "title": "월간 A-Team 역량 평가 및 역할 조정", "state": "active"}
+    {
+      "time": "매일 07:12",
+      "agent": "인스팅트",
+      "title": "지침 정본 동기화 확인 (슬랙 한 줄)",
+      "state": "active"
+    },
+    {
+      "time": "매 10분",
+      "agent": "피클",
+      "title": "A-Team 노션 · 슬랙 · 비서실 톡방 감시 & 동기화",
+      "state": "active"
+    },
+    {
+      "time": "매일 10:00",
+      "agent": "피클",
+      "title": "부산·김해·양산 임대주택 공고 감시 (오전)",
+      "state": "active"
+    },
+    {
+      "time": "매일 10:00",
+      "agent": "피클",
+      "title": "체험단 결과 체크 및 현황판 업데이트",
+      "state": "active"
+    },
+    {
+      "time": "매일 10:30",
+      "agent": "피클",
+      "title": "클로드 프로 50% 할인 프로모션 감시",
+      "state": "active"
+    },
+    {
+      "time": "매일 14:00",
+      "agent": "인스팅트",
+      "title": "부산·김해·양산 임대주택 공고 감시 (오후)",
+      "state": "active"
+    },
+    {
+      "time": "매일 18:00",
+      "agent": "메타 뮤즈",
+      "title": "부산·김해·양산 임대주택 공고 감시 (저녁)",
+      "state": "active"
+    },
+    {
+      "time": "매일 20:00",
+      "agent": "피클",
+      "title": "체험단 결과 체크 및 현황판 업데이트",
+      "state": "active"
+    },
+    {
+      "time": "매일 22:00",
+      "agent": "피클",
+      "title": "노션 핵심 안건 요약 자동 동기화",
+      "state": "active"
+    },
+    {
+      "time": "12/02 10:00",
+      "agent": "인스팅트",
+      "title": "도시가스 경감 고시(제2026-685호) 확정 재확인",
+      "state": "upcoming"
+    },
+    {
+      "time": "12/02 10:00",
+      "agent": "전체",
+      "title": "주식 분석 1주일 역량 평가 및 역할 재조정",
+      "state": "upcoming"
+    },
+    {
+      "time": "12/04 10:00",
+      "agent": "피클",
+      "title": "에디르 오방난로 한달사용 리뷰 작성 알림",
+      "state": "upcoming"
+    },
+    {
+      "time": "매월 1일 10:00",
+      "agent": "전체",
+      "title": "월간 A-Team 역량 평가 및 역할 조정",
+      "state": "active"
+    }
   ],
   "checklist": [
-    {"id": "c1", "agentId": "all", "owner": "피클 · 전체", "title": "지침 정본 v14 전원 슬랙 동기화 완료 (GitHub 개인정보 금지)", "done": true, "tag": "완료"},
-    {"id": "c2", "agentId": "muse", "owner": "메타 뮤즈", "title": "#061 통합 비서실 status.json 규격 제출 완료", "done": true, "tag": "완료"},
-    {"id": "c3", "agentId": "pickle", "owner": "피클 · 사용자", "title": "오라클 클라우드 계정 확인 (잠시 보류)", "done": false, "tag": "인프라"},
-    {"id": "c4", "agentId": "pickle", "owner": "사용자 확인", "title": "무신사 앱 체험단 응모 내역 직접 확인 (11/27·11/30 발표분)", "done": false, "tag": "체험단"},
-    {"id": "c5", "agentId": "pickle", "owner": "피클", "title": "11월 A-Team 월간 평가 분석 및 12월 역할 조정안 v13 공지", "done": true, "tag": "완료"},
-    {"id": "c6", "agentId": "instinct", "owner": "인스팅트", "title": "#062 status.json 규격 제출 완료", "done": true, "tag": "완료"},
-    {"id": "c7", "agentId": "cue", "owner": "큐", "title": "#063 status.json 규격 제출 및 지침 v13 동기화 완료", "done": true, "tag": "완료"}
+    {
+      "id": "c1",
+      "agentId": "all",
+      "owner": "피클 · 전체",
+      "title": "지침 정본 v14 전원 슬랙 동기화 완료 (GitHub 개인정보 금지)",
+      "done": true,
+      "tag": "완료"
+    },
+    {
+      "id": "c2",
+      "agentId": "muse",
+      "owner": "메타 뮤즈",
+      "title": "#061 통합 비서실 status.json 규격 제출 완료",
+      "done": true,
+      "tag": "완료"
+    },
+    {
+      "id": "c3",
+      "agentId": "pickle",
+      "owner": "피클 · 사용자",
+      "title": "오라클 클라우드 계정 확인 (잠시 보류)",
+      "done": false,
+      "tag": "인프라"
+    },
+    {
+      "id": "c4",
+      "agentId": "pickle",
+      "owner": "사용자 확인",
+      "title": "무신사 앱 체험단 응모 내역 직접 확인 (11/27·11/30 발표분)",
+      "done": false,
+      "tag": "체험단"
+    },
+    {
+      "id": "c5",
+      "agentId": "pickle",
+      "owner": "피클",
+      "title": "11월 A-Team 월간 평가 분석 및 12월 역할 조정안 v13 공지",
+      "done": true,
+      "tag": "완료"
+    },
+    {
+      "id": "c6",
+      "agentId": "instinct",
+      "owner": "인스팅트",
+      "title": "#062 status.json 규격 제출 완료",
+      "done": true,
+      "tag": "완료"
+    },
+    {
+      "id": "c7",
+      "agentId": "cue",
+      "owner": "큐",
+      "title": "#063 status.json 규격 제출 및 지침 v13 동기화 완료",
+      "done": true,
+      "tag": "완료"
+    }
   ],
   "chat": [
     {
