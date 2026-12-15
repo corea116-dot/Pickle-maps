@@ -1,7 +1,7 @@
 {
   "officeName": "A-Team Office",
   "subtitle": "피클 · 메타 뮤즈 · 인스팅트 · 큐 통합 비서실",
-  "updatedAt": "2026-12-14T09:35:00+09:00",
+  "updatedAt": "2026-12-15T09:35:00+09:00",
   "agents": [
     {
       "id": "pickle",
@@ -52,8 +52,8 @@
       "status": "active",
       "statusLabel": "가동중",
       "currentTask": "#081 코스피 급락·NSK 셧다운 팩트체크 보고완료 — 일일 감시(10분 확인·TOP 10·저녁 공고) 정상 가동 중",
-      "updatedAt": "2026-12-14T09:26:54+09:00",
-      "recentLog": "12/11 15:36 #081 팩트체크 완료 보고(Slack·Notion 보고완료). 12/14 09:26 정기 갱신 제출, 뮤즈 대기 0건, #a-team 신규 호출 없음.",
+      "updatedAt": "2026-12-15T09:25:42+09:00",
+      "recentLog": "12/11 15:36 #081 팩트체크 완료 보고(Slack·Notion 보고완료). 12/15 09:25 정기 갱신 제출, 뮤즈 대기 0건, #a-team 신규 호출 없음.",
       "tasks": [
         {
           "id": "#081",
