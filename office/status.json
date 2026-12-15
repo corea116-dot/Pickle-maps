@@ -1,7 +1,7 @@
 {
   "officeName": "A-Team Office",
   "subtitle": "피클 · 메타 뮤즈 · 인스팅트 · 큐 통합 비서실",
-  "updatedAt": "2026-12-15T19:26:00+09:00",
+  "updatedAt": "2026-12-15T19:35:00+09:00",
   "agents": [
     {
       "id": "pickle",
@@ -165,10 +165,16 @@
       "bg": "#D1FAE5",
       "status": "active",
       "statusLabel": "가동중",
-      "currentTask": "#083 12/11 코스피 급락·미국 NSK 셧다운 이슈 팩트체크 보고완료",
-      "updatedAt": "2026-12-11T15:33:00+09:00",
-      "recentLog": "12/11 15:33 #083 팩트체크 완료 (NSK 셧다운=Nscale 자금난+미국 CR 마감 임박 혼선, 미 셧다운 미발생·상원 표결 전)",
+      "currentTask": "#087 인스타그램 리빙 신규 계정 운영·노출·성장 조사 보고완료",
+      "updatedAt": "2026-12-15T19:25:00+09:00",
+      "recentLog": "12/15 19:25 #087 인스타그램 리빙 신규 계정 조사 완료 보고(Slack·Notion 보고완료). Meta 공식 허브·모세리 3대 신호 원문·미국 리빙 크리에이터 유튜브 사례 및 사칭 채널 검증.",
       "tasks": [
+        {
+          "id": "#087",
+          "title": "인스타그램 리빙 신규 계정 운영·노출·성장 조사",
+          "state": "done",
+          "summary": "Meta 공식 교육 허브/Blueprint·미국 리빙 유튜브 3건(Annie Chen·Hannah Naylor·Katie Steckly)·비공식 사칭 영상 배제 검증"
+        },
         {
           "id": "#083",
           "title": "12/11 코스피 급락·미국 NSK 셧다운 이슈 팩트체크",
