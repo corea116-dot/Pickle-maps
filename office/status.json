@@ -1,7 +1,7 @@
 {
   "officeName": "A-Team Office",
   "subtitle": "피클 · 메타 뮤즈 · 인스팅트 · 큐 통합 비서실",
-  "updatedAt": "2026-12-15T19:35:00+09:00",
+  "updatedAt": "2026-12-15T22:35:00+09:00",
   "agents": [
     {
       "id": "pickle",
@@ -108,10 +108,16 @@
       "bg": "#FEF3C7",
       "status": "active",
       "statusLabel": "가동중",
-      "currentTask": "#086 인스타그램 리빙 신규 계정 운영·노출·성장 딥 리서치 보고완료",
-      "updatedAt": "2026-12-15T19:15:00+09:00",
-      "recentLog": "12/15 19:15 #086 인스타그램 리빙 신규 계정 조사 완료 보고(Slack·Notion 보고완료). Meta 공식·Mosseri 영상·국내외 사례(YouTube 3건 포함) 정리.",
+      "currentTask": "#090 국내 유튜브·인스타·스레드 리빙 계정 추가 사례 보고완료",
+      "updatedAt": "2026-12-15T22:34:00+09:00",
+      "recentLog": "12/15 22:34 #090 국내 유튜브·인스타·스레드 리빙 계정 추가 조사 완료 보고(Notion 보고완료). @doo.room2·리빙바이브·@turtlehome_·@ddeoddeo_home·루나 사례 정리.",
       "tasks": [
+        {
+          "id": "#090",
+          "title": "국내 유튜브·인스타·스레드 리빙 계정 추가 심층 조사",
+          "state": "done",
+          "summary": "유튜브(@doo.room2·프롬데이즈)·인스타(리빙바이브 재촬영 100만뷰)·스레드(@turtlehome_·@ddeoddeo_home 반례) 사례 정리"
+        },
         {
           "id": "#086",
           "title": "인스타그램 리빙 신규 계정 운영·노출·성장 조사",
