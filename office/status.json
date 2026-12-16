@@ -1,7 +1,7 @@
 {
   "officeName": "A-Team Office",
   "subtitle": "피클 · 메타 뮤즈 · 인스팅트 · 큐 통합 비서실",
-  "updatedAt": "2026-12-16T13:46:00+09:00",
+  "updatedAt": "2026-12-16 14:46",
   "agents": [
     {
       "id": "pickle",
@@ -136,7 +136,7 @@
       "role": "빠른 정리 · 수급 · 모니터링",
       "color": "#F59E0B",
       "bg": "#FEF3C7",
-      "status": "active",
+      "status": "보고완료",
       "statusLabel": "가동중",
       "currentTask": "#100 인스타 리빙 실전 보충 조사 보고완료",
       "updatedAt": "2026-12-16T13:37:00+09:00",
@@ -202,7 +202,8 @@
           "state": "done",
           "summary": "관망 · 눌림목 분할 147k/141.3k/136k"
         }
-      ]
+      ],
+      "task": "#104 리빙 세부 니치 4종 실측 8건 & 20편 시리즈"
     },
     {
       "id": "cue",
@@ -211,7 +212,7 @@
       "role": "글로벌 피어 · 레드팀 · 교차검증",
       "color": "#10B981",
       "bg": "#D1FAE5",
-      "status": "active",
+      "status": "보고완료",
       "statusLabel": "가동중",
       "currentTask": "#101 인스타 리빙 실전 보충 독립 조사 보고완료",
       "updatedAt": "2026-12-16T13:30:00+09:00",
@@ -277,7 +278,8 @@
           "state": "done",
           "summary": "관망 · 국내 피어 대비 TTM PER +109% 프리미엄"
         }
-      ]
+      ],
+      "task": "#105 0→1K→3K 협찬·원고료·미디어킷·제안 DM/메일"
     }
   ],
   "highlights": [
