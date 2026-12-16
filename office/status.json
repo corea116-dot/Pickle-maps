@@ -1,7 +1,7 @@
 {
   "officeName": "A-Team Office",
   "subtitle": "피클 · 메타 뮤즈 · 인스팅트 · 큐 통합 비서실",
-  "updatedAt": "2026-12-16 14:46",
+  "updatedAt": "2026-12-16 15:06",
   "agents": [
     {
       "id": "pickle",
@@ -49,7 +49,7 @@
       "role": "심층 리서치 · 기획 · 펀더멘털",
       "color": "#8B5CF6",
       "bg": "#EDE9FE",
-      "status": "active",
+      "status": "보고완료",
       "statusLabel": "가동중",
       "currentTask": "#099 인스타 리빙 실전 보충 4영역 조사 보고완료",
       "updatedAt": "2026-12-16T13:28:00+09:00",
@@ -127,7 +127,8 @@
           "state": "done",
           "summary": "관망 · 2027E PER 40배 · 기대값 151,250원"
         }
-      ]
+      ],
+      "task": "#103 리빙 릴스 촬영 구도·조명·아이폰 설정 & Edits/캡컷"
     },
     {
       "id": "instinct",
