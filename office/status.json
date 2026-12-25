@@ -1,7 +1,7 @@
 {
   "officeName": "A-Team Office",
   "subtitle": "피클 · 메타 뮤즈 · 인스팅트 · 큐 통합 비서실",
-  "updatedAt": "2026-12-24 09:27",
+  "updatedAt": "2026-12-25 09:27",
   "agents": [
     {
       "id": "pickle",
@@ -52,8 +52,8 @@
       "status": "보고완료",
       "statusLabel": "가동중",
       "currentTask": "#103 리빙 릴스 촬영 구도·조명·아이폰 설정 & Edits/캡컷 컷편집 실무 보고완료 — 일일 감시 정상 가동 중",
-      "updatedAt": "2026-12-24T09:24:46+09:00",
-      "recentLog": "12/24 정기 갱신 제출. 뮤즈 대기·진행중 0건, #a-team 신규 호출 없음.",
+      "updatedAt": "2026-12-25T09:25:19+09:00",
+      "recentLog": "12/25 정기 갱신 제출. 뮤즈 대기·진행중 0건, #a-team 신규 호출 없음.",
       "tasks": [
         {
           "id": "#103",
